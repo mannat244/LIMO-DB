@@ -1,0 +1,437 @@
+{
+  "tables": {
+    "students": {
+      "name": "students",
+      "rows": [
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.2,
+          "id": 1,
+          "name": "Aarav Sharma",
+          "year": 2024
+        },
+        {
+          "active": false,
+          "branch": "ECE",
+          "cgpa": 8.7,
+          "id": 2,
+          "name": "Aditi Rao",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.5,
+          "id": 3,
+          "name": "Ananya Gupta",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "ME",
+          "cgpa": 7.8,
+          "id": 4,
+          "name": "Arjun Verma",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 8.9,
+          "id": 5,
+          "name": "Bhavya Patel",
+          "year": 2024
+        },
+        {
+          "active": false,
+          "branch": "EE",
+          "cgpa": 6.9,
+          "id": 6,
+          "name": "Chetan Kumar",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "CE",
+          "cgpa": 8.1,
+          "id": 7,
+          "name": "Deepika Padukone",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.8,
+          "id": 8,
+          "name": "Devansh Joshi",
+          "year": 2024
+        },
+        {
+          "active": false,
+          "branch": "ECE",
+          "cgpa": 7.4,
+          "id": 9,
+          "name": "Divya Nair",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 8.4,
+          "id": 10,
+          "name": "Esha Singhania",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "ME",
+          "cgpa": 7.1,
+          "id": 11,
+          "name": "Farhan Akhtar",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 8.3,
+          "id": 12,
+          "name": "Gautam Gambhir",
+          "year": 2023
+        },
+        {
+          "active": false,
+          "branch": "CE",
+          "cgpa": 7.9,
+          "id": 13,
+          "name": "Geeta Phogat",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.1,
+          "id": 14,
+          "name": "Harsh Vardhan",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 8.0,
+          "id": 15,
+          "name": "Ishaan Khatter",
+          "year": 2023
+        },
+        {
+          "active": false,
+          "branch": "ME",
+          "cgpa": 6.5,
+          "id": 16,
+          "name": "Jaya Bachchan",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 8.8,
+          "id": 17,
+          "name": "Kabir Khan",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 9.0,
+          "id": 18,
+          "name": "Kavya Maran",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 8.6,
+          "id": 19,
+          "name": "Lakshya Sen",
+          "year": 2023
+        },
+        {
+          "active": false,
+          "branch": "CE",
+          "cgpa": 7.3,
+          "id": 20,
+          "name": "Manish Malhotra",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 7.9,
+          "id": 21,
+          "name": "Neha Kakkar",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "ME",
+          "cgpa": 8.2,
+          "id": 22,
+          "name": "Nikhil Advani",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 8.9,
+          "id": 23,
+          "name": "Pooja Hegde",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.6,
+          "id": 24,
+          "name": "Pranav Mohan",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 9.4,
+          "id": 25,
+          "name": "Rahul Dravid",
+          "year": 2024
+        },
+        {
+          "active": false,
+          "branch": "CE",
+          "cgpa": 6.8,
+          "id": 26,
+          "name": "Rhea Chakraborty",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "ME",
+          "cgpa": 7.7,
+          "id": 27,
+          "name": "Rohan Bopanna",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 8.5,
+          "id": 28,
+          "name": "Sakshi Malik",
+          "year": 2023
+        },
+        {
+          "active": false,
+          "branch": "CSE",
+          "cgpa": 7.2,
+          "id": 29,
+          "name": "Sanjay Dutt",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 9.7,
+          "id": 30,
+          "name": "Shreya Ghoshal",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "CE",
+          "cgpa": 8.4,
+          "id": 31,
+          "name": "Siddharth Roy",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.3,
+          "id": 32,
+          "name": "Sneha Reddy",
+          "year": 2024
+        },
+        {
+          "active": false,
+          "branch": "ME",
+          "cgpa": 6.7,
+          "id": 33,
+          "name": "Tanmay Bhat",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 8.8,
+          "id": 34,
+          "name": "Tara Sutaria",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.0,
+          "id": 35,
+          "name": "Utkarsh Gupta",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 7.5,
+          "id": 36,
+          "name": "Varun Dhawan",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "CE",
+          "cgpa": 8.6,
+          "id": 37,
+          "name": "Vidya Balan",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.9,
+          "id": 38,
+          "name": "Vikram Seth",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "ME",
+          "cgpa": 8.0,
+          "id": 39,
+          "name": "Yash Chopra",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 9.1,
+          "id": 40,
+          "name": "Zoya Akhtar",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 8.2,
+          "id": 41,
+          "name": "Aakash Chopra",
+          "year": 2023
+        },
+        {
+          "active": false,
+          "branch": "ME",
+          "cgpa": 7.6,
+          "id": 42,
+          "name": "Boman Irani",
+          "year": 2022
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 8.5,
+          "id": 43,
+          "name": "Chhavi Mittal",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 9.2,
+          "id": 44,
+          "name": "Dhanush Raja",
+          "year": 2024
+        },
+        {
+          "active": false,
+          "branch": "CE",
+          "cgpa": 6.9,
+          "id": 45,
+          "name": "Ekta Kapoor",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 8.7,
+          "id": 46,
+          "name": "Fatima Sana",
+          "year": 2024
+        },
+        {
+          "active": true,
+          "branch": "ECE",
+          "cgpa": 7.8,
+          "id": 47,
+          "name": "Guru Randhawa",
+          "year": 2022
+        },
+        {
+          "active": false,
+          "branch": "ME",
+          "cgpa": 8.1,
+          "id": 48,
+          "name": "Hema Malini",
+          "year": 2023
+        },
+        {
+          "active": true,
+          "branch": "EE",
+          "cgpa": 7.0,
+          "id": 49,
+          "name": "Imran Hashmi",
+          "year": 2021
+        },
+        {
+          "active": true,
+          "branch": "CSE",
+          "cgpa": 9.4,
+          "id": 50,
+          "name": "Juhi Chawla",
+          "year": 2024
+        }
+      ],
+      "schema": [
+        {
+          "name": "id",
+          "type": "INT"
+        },
+        {
+          "name": "name",
+          "type": "STRING"
+        },
+        {
+          "name": "branch",
+          "type": "STRING"
+        },
+        {
+          "name": "cgpa",
+          "type": "DOUBLE"
+        },
+        {
+          "name": "year",
+          "type": "INT"
+        },
+        {
+          "name": "active",
+          "type": "BOOL"
+        }
+      ]
+    }
+  },
+  "timestamp": 1786914685,
+  "version": 1
+}

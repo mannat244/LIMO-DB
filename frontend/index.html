@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMO DB — In-Memory Columnar OLAP Database</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navbar -->
+        <header class="navbar">
+            <div class="brand">
+                <div class="logo-icon">⚡</div>
+                <div class="brand-text">
+                    <h1>LIMO DB</h1>
+                    <span class="badge-tag">In-Memory OLAP Engine</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-snapshot" class="btn btn-secondary" title="Save in-memory database snapshot to disk">
+                    <span class="icon">💾</span> Snapshot
+                </button>
+                <button id="btn-clear-cache" class="btn btn-secondary" title="Clear LRU query result cache">
+                    <span class="icon">🧹</span> Clear Cache
+                </button>
+                <div class="server-status online">
+                    <span class="pulse-dot"></span> Engine Online
+                </div>
+            </div>
+        </header>
+
+        <!-- Metrics Overview Strip -->
+        <section class="metrics-strip">
+            <div class="metric-card">
+                <div class="metric-icon">📊</div>
+                <div class="metric-info">
+                    <span class="metric-label">Total Queries</span>
+                    <h3 id="stat-queries">0</h3>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">⏱️</div>
+                <div class="metric-info">
+                    <span class="metric-label">Avg Latency</span>
+                    <h3 id="stat-latency">0.00 <span class="unit">ms</span></h3>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-info">
+                    <span class="metric-label">Cache Hit Rate</span>
+                    <h3 id="stat-hitrate">0%</h3>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🗄️</div>
+                <div class="metric-info">
+                    <span class="metric-label">In-Memory Records</span>
+                    <h3 id="stat-rows">0</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Sidebar & Work Area -->
+        <main class="main-layout">
+            <!-- Left Sidebar: Datasets & Schema Explorer -->
+            <aside class="sidebar-panel">
+                <div class="panel-header">
+                    <h2><span class="icon">📁</span> Datasets</h2>
+                    <button id="btn-refresh-datasets" class="icon-btn" title="Refresh">🔄</button>
+                </div>
+
+                <div id="dataset-list" class="dataset-list">
+                    <div class="loading-placeholder">Loading tables...</div>
+                </div>
+
+                <div class="schema-viewer" id="schema-viewer" style="display: none;">
+                    <h3>Columns & Types</h3>
+                    <div id="schema-columns" class="schema-badges"></div>
+                </div>
+
+                <div class="panel-footer">
+                    <h4>Load New CSV Dataset</h4>
+                    <div class="form-group-compact">
+                        <input type="text" id="input-new-tablename" placeholder="Table Name (e.g. sales)" />
+                        <input type="text" id="input-csv-path" placeholder="CSV Path (e.g. data/students.csv)" />
+                        <button id="btn-load-dataset" class="btn btn-primary btn-sm">Load to RAM</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center/Right Content: Query Builder & Results -->
+            <section class="content-panel">
+                <!-- Query Builder Tabs -->
+                <div class="query-box card">
+                    <div class="query-header">
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="visual">Visual Query Builder</button>
+                            <button class="tab-btn" data-tab="json">Raw JSON Pipeline</button>
+                        </div>
+                        <div class="query-actions">
+                            <button id="btn-run-query" class="btn btn-accent">
+                                <span class="icon">▶</span> Execute OLAP Query
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Builder Form -->
+                    <div id="tab-visual" class="tab-pane active">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="select-table">Target Table</label>
+                                <select id="select-table" class="input-select"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="select-columns">Projection / Select</label>
+                                <select id="select-columns" class="input-select" multiple title="Hold Ctrl/Cmd to select multiple"></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="select-aggregation">Aggregation</label>
+                                <div class="agg-row">
+                                    <select id="select-agg-func" class="input-select">
+                                        <option value="">None</option>
+                                        <option value="AVG">AVG</option>
+                                        <option value="SUM">SUM</option>
+                                        <option value="COUNT">COUNT</option>
+                                        <option value="MIN">MIN</option>
+                                        <option value="MAX">MAX</option>
+                                    </select>
+                                    <select id="select-agg-col" class="input-select"></select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="select-groupby">GROUP BY</label>
+                                <select id="select-groupby" class="input-select"></select>
+                            </div>
+                        </div>
+
+                        <!-- Filter Row -->
+                        <div class="filter-section">
+                            <label>Filter (WHERE Condition)</label>
+                            <div class="filter-row">
+                                <select id="filter-col" class="input-select"></select>
+                                <select id="filter-op" class="input-select">
+                                    <option value="=">=</option>
+                                    <option value="!=">!=</option>
+                                    <option value=">">&gt;</option>
+                                    <option value="<">&lt;</option>
+                                    <option value=">=">&gt;=</option>
+                                    <option value="<=">&lt;=</option>
+                                    <option value="LIKE">LIKE (%..%)</option>
+                                </select>
+                                <input type="text" id="filter-val" placeholder="Value (e.g. 8.5 or CSE)" class="input-text" />
+                                <button id="btn-clear-filter" class="btn btn-outline btn-sm">Clear Filter</button>
+                            </div>
+                        </div>
+
+                        <!-- Order & Limit -->
+                        <div class="sort-limit-row">
+                            <div class="form-group-inline">
+                                <label>Order By</label>
+                                <select id="sort-col" class="input-select"></select>
+                                <select id="sort-dir" class="input-select">
+                                    <option value="ASC">ASC</option>
+                                    <option value="DESC">DESC</option>
+                                </select>
+                            </div>
+                            <div class="form-group-inline">
+                                <label>Limit</label>
+                                <input type="number" id="query-limit" value="50" min="1" max="1000" class="input-text input-number" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JSON Editor Tab -->
+                    <div id="tab-json" class="tab-pane">
+                        <textarea id="json-query-editor" spellcheck="false"></textarea>
+                    </div>
+                </div>
+
+                <!-- Query Results & Metadata Area -->
+                <div class="results-box card">
+                    <div class="results-header">
+                        <div class="results-title-group">
+                            <h2>Query Results</h2>
+                            <div id="result-badges" class="result-badges"></div>
+                        </div>
+                        <div id="result-stats" class="result-stats">No queries executed yet.</div>
+                    </div>
+
+                    <div class="table-wrapper" id="table-wrapper">
+                        <div class="empty-state">
+                            <div class="empty-icon">⚡</div>
+                            <h3>Ready to process in RAM</h3>
+                            <p>Select a table, build or edit your query parameters, and click <strong>Execute OLAP Query</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Notification Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
